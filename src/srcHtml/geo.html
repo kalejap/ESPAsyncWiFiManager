@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width,initial-scale=1'>
+  <title><!--L_GEO_LOCATION-->Geo Location</title>
+  <link rel='stylesheet' href='style.css'>
+  <script src='module_polyfill.js'></script>
+  <script type='module'>
+    import { u2f } from './utils.js';
+
+    window.onload = () => { u2f('./sq?dx=geo'); };
+  </script>
+</head>
+<body>
+  <div class='container'>
+    <h1 class='ttl'><!--L_GEO_LOCATION-->Geo Location</h1>
+    <form class='formsec' method='POST' action='/geo'>
+      <div>
+        <label class='flbl' for='lat'><!--L_GEO_LATITUDE-->Latitude (&deg;)</label>
+        <input class='finp' type='number' id='lat' name='lat' step='any' min='-90' max='90' required aria-label='Latitude'>
+      </div>
+      <div>
+        <label class='flbl' for='lng'><!--L_GEO_LONGITUDE-->Longitude (&deg;)</label>
+        <input class='finp' type='number' id='lng' name='lng' step='any' min='-180' max='180' required aria-label='Longitude'>
+      </div>
+      <div>
+        <label class='flbl' for='alt'><!--L_GEO_ALTITUDE-->Altitude (m)</label>
+        <input class='finp' type='number' id='alt' name='alt' step='any' aria-label='Altitude'>
+      </div>
+      <div class='muted'><!--L_GEO_HINT-->Enter your geographic coordinates in decimal degrees.</div>
+      <div class='row-center'>
+        <button class='formbtn' type='submit'><!--L_GEO_SAVE-->Save</button>
+        <a class='formbtn secbtn' href='javascript:history.back()'><!--L_GENERAL_BACK-->Back</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

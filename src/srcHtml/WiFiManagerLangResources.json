@@ -101,6 +101,15 @@
             }
         },
         {
+            "var": "%WM_PK_GEO_HTML%",
+            "comment": "Geo location settings page (WM_GEO_LOCATION)",
+            "value": {
+                "type": "template",
+                "format": "html",
+                "template": "geo.html"
+            }
+        },
+        {
             "var": "%CHIP_INFO_ESP8266%",
             "comment": "Chip info table fragment for ESP8266",
             "value": {
@@ -161,15 +170,6 @@
                 "type": "template",
                 "format": "js",
                 "template": "hw-status.js"
-            }
-        },
-        {
-            "var": "%WM_PK_OTA_REMOTE_HTML%",
-            "comment": "OTA page with remote update section (WM_REMOTE_UPDATE)",
-            "value": {
-                "type": "template",
-                "format": "html",
-                "template": "ota_remote.html"
             }
         },
         {

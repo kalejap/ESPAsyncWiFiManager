@@ -50,13 +50,38 @@ function showUpdateModal(data) {
         var url  = data.firmwares[lang];
         document.body.removeChild(overlay);
         var statusEl = gebi('remoteStatus');
-        statusEl.textContent = /*L_OTA_REMOTE_DOWNLOADING*/'Downloading...';
+        statusEl.textContent = '';
+        var dlModal = null;
+
+        function showDlModal() {
+            dlModal = document.createElement('div');
+            dlModal.className = 'modal-overlay';
+            dlModal.innerHTML =
+                '<div class=\'modal-box\'>' +
+                '<div class=\'spinner\'></div>' +
+                '<div class=\'modal-cnt\' id=\'dlPct\'>0%</div>' +
+                '<p class=\'modal-msg\' id=\'dlMsg\'></p>' +
+                '</div>';
+            document.body.appendChild(dlModal);
+            var el = gebi('dlMsg');
+            if (el) { el.textContent = /*L_OTA_REMOTE_DOWNLOADING*/'Downloading...'; }
+        }
+
+        function hideDlModal() {
+            if (dlModal) {
+                document.body.removeChild(dlModal);
+                dlModal = null;
+            }
+        }
+
         fetch('/ota/remote-start?url=' + encodeURIComponent(url))
             .then(function() {
+                showDlModal();
                 var polls = 0, fails = 0;
                 var t = setInterval(function() {
                     if (++polls > 180) {
                         clearInterval(t);
+                        hideDlModal();
                         statusEl.textContent = /*L_OTA_REMOTE_TIMEOUT*/'Update timed out.';
                         return;
                     }
@@ -66,18 +91,22 @@ function showUpdateModal(data) {
                             fails = 0;
                             if (j.progress < 0) {
                                 clearInterval(t);
+                                hideDlModal();
                                 statusEl.textContent = /*L_OTA_REMOTE_FAILED*/'Update failed.';
                             } else if (j.progress >= 100) {
                                 clearInterval(t);
-                                showRestartModal(60, /*L_OTA_UPDATE_IN_PROGRESS*/'Firmware update in progress.\nDo not turn off the device.');
+                                hideDlModal();
+                                showRestartModal(30, /*L_OTA_UPDATE_IN_PROGRESS*/'Firmware update in progress.\nDo not turn off the device.');
                             } else {
-                                statusEl.textContent = /*L_OTA_REMOTE_DOWNLOADING*/'Downloading...' + ' ' + j.progress + '%';
+                                var el = gebi('dlPct');
+                                if (el) { el.textContent = j.progress + '%'; }
                             }
                         })
                         .catch(function() {
                             if (++fails >= 10) {
                                 clearInterval(t);
-                                showRestartModal(60, /*L_OTA_UPDATE_IN_PROGRESS*/'Firmware update in progress.\nDo not turn off the device.');
+                                hideDlModal();
+                                showRestartModal(30, /*L_OTA_UPDATE_IN_PROGRESS*/'Firmware update in progress.\nDo not turn off the device.');
                             }
                         });
                 }, 1000);
