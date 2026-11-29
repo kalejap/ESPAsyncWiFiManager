@@ -103,6 +103,8 @@
 #define L_OTA_UPLOADING_FILE         "Nahrávam súbor."
 #define L_OTA_UPLOAD_UPDATE          "Nahrať a aktualizovať"
 #define L_OTA_STATUS_HINT            "Vyberte súbor firmvéru (.bin) a stlačte Nahrať a aktualizovať."
+#define L_OTA_TAB_LOCAL              "Lokálna"
+#define L_OTA_TAB_REMOTE             "Vzdialená"
 #define L_OTA_UPDATE_IN_PROGRESS     "Prebieha aktualizácia firmvéru.\\nNevypínajte zariadenie."
 
 // ota_remote

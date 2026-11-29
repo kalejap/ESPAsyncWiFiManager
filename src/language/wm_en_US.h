@@ -103,6 +103,8 @@
 #define L_OTA_UPLOADING_FILE         "Uploading file."
 #define L_OTA_UPLOAD_UPDATE          "Upload & Update"
 #define L_OTA_STATUS_HINT            "Select a firmware file (.bin) and press Upload & Update."
+#define L_OTA_TAB_LOCAL              "Local"
+#define L_OTA_TAB_REMOTE             "Remote"
 #define L_OTA_UPDATE_IN_PROGRESS     "Firmware update in progress.\\nDo not turn off the device."
 
 // ota_remote

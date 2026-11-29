@@ -18,9 +18,10 @@ const H=l=>{
     gebi(l).classList.add('hidden');
 };
 
-// UI helper: set progress title text
+// UI helper: set upload modal message text
 const w=l=>{
-    gebi('progInfo').textContent = l;
+    var el=gebi('uploadMsg');
+    if(el){el.textContent=l;}
 };
 
 // UI helper: set error title text
@@ -146,38 +147,43 @@ function G(){
     window.location.reload()
 }
 
-function PG(v){
-    gebi('otaProg').value=v;
-    gebi('otaProgTxt').innerHTML=v.toString()+'%';
+var _uploadModal=null;
+
+function showUploadModal(){
+    _uploadModal=document.createElement('div');
+    _uploadModal.className='modal-overlay';
+    _uploadModal.innerHTML=
+        '<div class=\'modal-box\'>' +
+        '<div class=\'spinner\'></div>' +
+        '<div class=\'modal-cnt\' id=\'uploadPct\'>0%</div>' +
+        '<p class=\'modal-msg\' id=\'uploadMsg\'></p>' +
+        '</div>';
+    document.body.appendChild(_uploadModal);
 }
 
-var timeOut;
+function hideUploadModal(){
+    if(_uploadModal){
+        document.body.removeChild(_uploadModal);
+        _uploadModal=null;
+    }
+}
 
-function updateProgress() {
-  var prog = gebi('otaProg');
-  if (prog.value >= 100) {
-    //stop running this function after value reaches 100 (percent)
-    PG(100);
-    clearTimeout(timeOut);
-    //finishedOK();
-    failed('Updated failed');
-    return;
-  }
-  PG(prog.value+10);
-  timeOut = setTimeout(updateProgress, 500);
+function PG(v){
+    var el=gebi('uploadPct');
+    if(el){el.textContent=v+'%';}
 }
 
 function finishedOK(){
-  H('progRow');
-  showRestartModal(15, /*L_OTA_UPDATE_IN_PROGRESS*/'Firmware update in progress.\nDo not turn off the device.');
+    hideUploadModal();
+    showRestartModal(15, /*L_OTA_UPDATE_IN_PROGRESS*/'Firmware update in progress.\nDo not turn off the device.');
 }
 
 function failed(msg){
-  E(msg);
-  gebi('updateBtn').disabled = false;
-  gebi('back').disabled = false;
-  H('progRow');
-  v('errRow');
+    E(msg);
+    gebi('updateBtn').disabled=false;
+    gebi('back').disabled=false;
+    hideUploadModal();
+    v('errRow');
 }
 
 /**
@@ -191,17 +197,13 @@ function failed(msg){
 async function startUpload(file, md5, hwid) {
     let f='fr'; // otaMode, fixed as per original N function
 
-    PG(0);
     H('errRow');
     H('successRow');
-    v('progRow');
-        
+    showUploadModal();
+    PG(0);
+
     try {
         w('Uploading '+file.name);
-
-        //clearInterval(timeOut);
-        //timeOut = setTimeout(updateProgress, 500);
-        //return;
         
         const d=await fetch(`/ota/start?mode=${f}&hash=${md5}&hwid=${encodeURIComponent(hwid)}`);
         if(!d.ok)
@@ -266,7 +268,9 @@ async function z(files){
   if(!V(files))
     return false;
 
+  v('fileSpinner');
   const result = await N(files[0]);
+  H('fileSpinner');
   if (result!=null) {
     selectedFile = result;
   } else {

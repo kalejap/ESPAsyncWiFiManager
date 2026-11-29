@@ -79,7 +79,7 @@ function j2t(dt, opt = {}) {
             if (index === 0) {
                 // 1. Identify the row based on the first column's value
                 if (opt.colHeadLocals) {
-                    rowIdentity = opt.colHeadLocals[key] || key;
+                    rowIdentity = opt.colHeadLocals[val] || val;
                 } else {
                     rowIdentity = cellContent;
                 }
